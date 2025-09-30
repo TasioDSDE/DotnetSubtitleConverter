@@ -89,6 +89,7 @@ namespace UnitTests
 			try
 			{
 				string outputString = SRT.GetSubtitleContent(ref sr);
+				Assert.Fail("\"GetSubtitleContent\" should have thrown exception");
 			}
 			catch (InvalidSubtitleException) 
 			{ }
