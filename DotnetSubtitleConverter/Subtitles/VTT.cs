@@ -216,15 +216,7 @@ namespace DotnetSubtitleConverter.Subtitles
 
 		internal static string GetSubtitleContent(ref StreamReader reader)
 		{
-
-			string firstLine = reader.ReadLine() ?? throw new InvalidSubtitleException("found null, expected subtitle content");
-
-			if (firstLine == "" || firstLine == null)
-			{
-				throw new InvalidSubtitleException("found empty, expected subtitle content");
-			}
-
-			string outputString = firstLine;
+			string outputString = reader.ReadLine() ?? throw new InvalidSubtitleException("found null, expected subtitle content");
 			string? currentLine = reader.ReadLine();
 			while (currentLine != null && currentLine != "")
 			{
