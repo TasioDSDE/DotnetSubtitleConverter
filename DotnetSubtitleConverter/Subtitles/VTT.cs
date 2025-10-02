@@ -74,7 +74,7 @@ namespace DotnetSubtitleConverter.Subtitles
 			string temp = reader.ReadLine();
 			temp = reader.ReadLine();
 
-			for (int i = 0; i < 1; i++)
+			while(reader.EndOfStream == false)
 			{
 				try
 				{
@@ -216,7 +216,15 @@ namespace DotnetSubtitleConverter.Subtitles
 
 		internal static string GetSubtitleContent(ref StreamReader reader)
 		{
-			string outputString = reader.ReadLine() ?? throw new InvalidSubtitleException("found null, expected subtitle content");
+
+			string firstLine = reader.ReadLine() ?? throw new InvalidSubtitleException("found null, expected subtitle content");
+
+			if (firstLine == "" || firstLine == null)
+			{
+				throw new InvalidSubtitleException("found empty, expected subtitle content");
+			}
+
+			string outputString = firstLine;
 			string? currentLine = reader.ReadLine();
 			while (currentLine != null && currentLine != "")
 			{
