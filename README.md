@@ -7,12 +7,19 @@
 </p>
 
 <p align="center">
+    <a href="https://github.com/Arttu05/DotnetSubtitleConverter/actions/workflows/RunTests.yml">
+        <img src="https://github.com/Arttu05/DotnetSubtitleConverter/actions/workflows/RunTests.yml/badge.svg" alt="Tests">
+    </a>
+</p>
+
+<p align="center">
   <img src="./assets/Logo.jpg" width=250 alt="project's logo" />
 </p>
 
 ## Supported subtitle formats
 - SRT
 - VTT
+- SBV (in development)
 
 ## How to add to your project
 
